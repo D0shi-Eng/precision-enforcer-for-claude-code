@@ -10,11 +10,24 @@
 
 ## التثبيت الدائم الموصى به
 
-1. افتح Claude Code.
-2. أضف المستودع كـMarketplace:
+### الطريقة الأولى: من PowerShell أو أي طرفية
+
+نفّذ الأوامر التالية كأوامر طرفية عادية، ولا تبدأ بـ`/`:
+
+```powershell
+claude plugin marketplace add https://github.com/D0shi-Eng/precision-enforcer-for-claude-code.git
+claude plugin install precision-enforcer@doshi-precision-tools
+```
+
+بعد ذلك شغّل Claude Code بالأمر `claude`، ثم نفّذ `/reload-plugins` عند الحاجة.
+
+### الطريقة الثانية: من جلسة Claude Code التفاعلية
+
+1. شغّل Claude Code بكتابة `claude` في الطرفية.
+2. عند ظهور موجه Claude Code — وليس موجه PowerShell — أضف المستودع كـMarketplace:
 
    ```text
-   /plugin marketplace add D0shi-Eng/precision-enforcer-for-claude-code
+   /plugin marketplace add https://github.com/D0shi-Eng/precision-enforcer-for-claude-code.git
    ```
 
 3. ثبّت الإضافة:
@@ -23,12 +36,14 @@
    /plugin install precision-enforcer@doshi-precision-tools
    ```
 
-4. أعد تشغيل Claude Code إذا طلب ذلك أو إذا لم يظهر تأثير Output Style في الجلسة الحالية.
+4. نفّذ `/reload-plugins`، أو أعد تشغيل Claude Code إذا لم يظهر تأثير Output Style في الجلسة الحالية.
 5. ثبّت الوضع الافتراضي:
 
    ```text
    /precision-enforcer:precision adaptive
    ```
+
+استخدام رابط HTTPS الكامل يمنع مشكلة إعداد SSH host key في أجهزة Windows الجديدة. لا تضع `\` قبل `@`. الاسم الصحيح هو `precision-enforcer@doshi-precision-tools`.
 
 ## التجربة المؤقتة
 
@@ -94,4 +109,3 @@ $CLAUDE_CONFIG_DIR/.precision-enforcer/sessions/
 ### Hooks لا تعمل
 
 تأكد من أن `node --version` يعمل داخل الطرفية نفسها التي تشغّل منها Claude Code، ثم نفّذ أوامر الاختبار والتحقق الموجودة في README.
-

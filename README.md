@@ -54,14 +54,26 @@ All checks run locally. The plugin has no package dependencies and makes no netw
 
 ### Recommended: install from the Claude Code marketplace
 
-In Claude Code, run:
+Choose **one** of the following methods. Commands beginning with `/` work only inside an interactive Claude Code session; do not paste them directly into PowerShell.
 
-```text
-/plugin marketplace add D0shi-Eng/precision-enforcer-for-claude-code
-/plugin install precision-enforcer@doshi-precision-tools
+#### From PowerShell, Command Prompt, or a terminal
+
+```powershell
+claude plugin marketplace add https://github.com/D0shi-Eng/precision-enforcer-for-claude-code.git
+claude plugin install precision-enforcer@doshi-precision-tools
 ```
 
-Restart Claude Code if the new output style is not active in the current session.
+#### From inside Claude Code
+
+First start Claude Code with `claude`, then enter:
+
+```text
+/plugin marketplace add https://github.com/D0shi-Eng/precision-enforcer-for-claude-code.git
+/plugin install precision-enforcer@doshi-precision-tools
+/reload-plugins
+```
+
+The explicit HTTPS URL avoids SSH host-key configuration on new Windows installations. Do not add a backslash before `@`. Restart Claude Code if the new output style is not active in the current session.
 
 ### One-session trial
 

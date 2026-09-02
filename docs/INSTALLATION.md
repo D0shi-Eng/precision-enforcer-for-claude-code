@@ -10,11 +10,24 @@
 
 ## Recommended persistent installation
 
-1. Start Claude Code.
-2. Add this repository as a marketplace:
+### Option A: from PowerShell or another terminal
+
+Run these as normal terminal commands. They do not begin with `/`:
+
+```powershell
+claude plugin marketplace add https://github.com/D0shi-Eng/precision-enforcer-for-claude-code.git
+claude plugin install precision-enforcer@doshi-precision-tools
+```
+
+Then start Claude Code with `claude` and run `/reload-plugins` if needed.
+
+### Option B: from an interactive Claude Code session
+
+1. Start Claude Code by running `claude` in your terminal.
+2. At Claude Code's prompt—not at the PowerShell prompt—add this repository as a marketplace:
 
    ```text
-   /plugin marketplace add D0shi-Eng/precision-enforcer-for-claude-code
+   /plugin marketplace add https://github.com/D0shi-Eng/precision-enforcer-for-claude-code.git
    ```
 
 3. Install the plugin:
@@ -23,12 +36,14 @@
    /plugin install precision-enforcer@doshi-precision-tools
    ```
 
-4. Restart Claude Code when prompted or when the forced output style is not visible in the current session.
+4. Run `/reload-plugins`, or restart Claude Code when the forced output style is not visible in the current session.
 5. Confirm the default mode:
 
    ```text
    /precision-enforcer:precision adaptive
    ```
+
+The explicit HTTPS URL avoids SSH host-key configuration on new Windows installations. Do not escape `@` in the plugin identifier. The correct value is `precision-enforcer@doshi-precision-tools`.
 
 ## Temporary evaluation
 
@@ -94,4 +109,3 @@ The gate allows only one correction for each response. If behavior looks repetit
 ### Hooks do not start
 
 Confirm `node --version` works in the same terminal used to start Claude Code. Then run the repository tests and validation commands from the main README.
-

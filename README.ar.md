@@ -52,16 +52,28 @@ flowchart LR
 
 ## التثبيت
 
-### الطريقة الموصى بها: Marketplace داخل Claude Code
+### الطريقة الموصى بها: Marketplace
 
-نفّذ داخل Claude Code:
+اختر **طريقة واحدة** مما يلي. الأوامر التي تبدأ بـ`/` تعمل داخل جلسة Claude Code التفاعلية فقط، ولا تُلصق مباشرة في PowerShell.
 
-```text
-/plugin marketplace add D0shi-Eng/precision-enforcer-for-claude-code
-/plugin install precision-enforcer@doshi-precision-tools
+#### من PowerShell أو Command Prompt أو الطرفية
+
+```powershell
+claude plugin marketplace add https://github.com/D0shi-Eng/precision-enforcer-for-claude-code.git
+claude plugin install precision-enforcer@doshi-precision-tools
 ```
 
-أعد تشغيل Claude Code إذا لم يتفعّل Output Style في الجلسة الحالية.
+#### من داخل Claude Code
+
+شغّل Claude Code أولًا بالأمر `claude`، ثم اكتب داخله:
+
+```text
+/plugin marketplace add https://github.com/D0shi-Eng/precision-enforcer-for-claude-code.git
+/plugin install precision-enforcer@doshi-precision-tools
+/reload-plugins
+```
+
+استخدام رابط HTTPS الكامل يمنع مشكلة إعداد SSH host key في أجهزة Windows الجديدة. لا تضع `\` قبل `@`. أعد تشغيل Claude Code إذا لم يتفعّل Output Style في الجلسة الحالية.
 
 ### تجربة لجلسة واحدة
 
