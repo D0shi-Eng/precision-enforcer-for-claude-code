@@ -39,7 +39,7 @@ claude --plugin-dir "C:\path\to\precision-enforcer-plugin.zip"
 claude --plugin-dir "C:\path\to\precision-enforcer"
 ```
 
-عند وجود إضافة Caveman الأصلية، عطّلها أثناء الاختبار حتى لا يتنافس Output Style أو hooks معها.
+عند وجود إضافة أخرى تفرض Output Style أو تفحص حدث Stop نفسه، عطّلها أثناء الاختبار حتى لا تتنافس السياسات.
 
 ### الأوامر
 

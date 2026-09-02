@@ -56,10 +56,10 @@ claude --plugin-dir ".\precision-enforcer-for-claude-code\plugins\precision-enfo
 
 ### From the release archive
 
-Download `precision-enforcer-plugin-v1.0.0.zip` from Releases, then run:
+Download `precision-enforcer-plugin-v1.0.1.zip` from Releases, then run:
 
 ```powershell
-claude --plugin-dir "C:\path\to\precision-enforcer-plugin-v1.0.0.zip"
+claude --plugin-dir "C:\path\to\precision-enforcer-plugin-v1.0.1.zip"
 ```
 
 This trial lasts for the launched Claude Code session and is ideal for A/B comparison.

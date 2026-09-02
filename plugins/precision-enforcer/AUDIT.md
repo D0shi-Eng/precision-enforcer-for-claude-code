@@ -1,6 +1,6 @@
 # Release Audit
 
-Release: `precision-enforcer` 1.0.0  
+Release: `precision-enforcer` 1.0.1
 Date: 2026-09-03
 
 ## Verified
@@ -30,5 +30,5 @@ Date: 2026-09-03
 
 - A deterministic surface checker cannot prove factual accuracy or semantic completeness.
 - The word budget is applied to conversational prose and excludes fenced code; unusual artifact formats may require `off` mode.
-- The forced output style affects every response while the plugin is enabled. Disable this plugin and the original Caveman plugin during comparison testing to prevent competing styles.
+- The forced output style affects every response while the plugin is enabled. Disable other plugins that force an output style during comparison testing to prevent competing policies.
 - No live model call was made during the audit; runtime verification covered plugin parsing, local policy logic, hook JSON input/output, and lifecycle decisions.

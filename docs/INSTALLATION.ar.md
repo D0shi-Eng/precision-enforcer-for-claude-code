@@ -56,10 +56,10 @@ claude --plugin-dir ".\precision-enforcer-for-claude-code\plugins\precision-enfo
 
 ### من ملف الإصدار
 
-نزّل `precision-enforcer-plugin-v1.0.0.zip` من Releases ثم نفّذ:
+نزّل `precision-enforcer-plugin-v1.0.1.zip` من Releases ثم نفّذ:
 
 ```powershell
-claude --plugin-dir "C:\path\to\precision-enforcer-plugin-v1.0.0.zip"
+claude --plugin-dir "C:\path\to\precision-enforcer-plugin-v1.0.1.zip"
 ```
 
 تستمر هذه التجربة طوال جلسة Claude Code التي شغلتها، وهي مناسبة للمقارنة المباشرة.

@@ -82,10 +82,10 @@ git clone https://github.com/D0shi-Eng/precision-enforcer-for-claude-code.git
 claude --plugin-dir ".\precision-enforcer-for-claude-code\plugins\precision-enforcer"
 ```
 
-ويمكن تنزيل `precision-enforcer-plugin-v1.0.0.zip` من GitHub Releases وتشغيله مباشرة باستخدام Claude Code 2.1.128 أو أحدث:
+ويمكن تنزيل `precision-enforcer-plugin-v1.0.1.zip` من GitHub Releases وتشغيله مباشرة باستخدام Claude Code 2.1.128 أو أحدث:
 
 ```powershell
-claude --plugin-dir "C:\path\to\precision-enforcer-plugin-v1.0.0.zip"
+claude --plugin-dir "C:\path\to\precision-enforcer-plugin-v1.0.1.zip"
 ```
 
 راجع [دليل التثبيت الكامل](docs/INSTALLATION.ar.md) للترقية والإزالة وحل المشكلات ومنع التعارض.
@@ -155,7 +155,7 @@ claude plugin validate .\plugins\precision-enforcer
 claude plugin validate .
 ```
 
-اجتاز الإصدار `v1.0.0` تسعة اختبارات للسياسة، وخمسة اختبارات لدورة حياة Hooks، وفحص صياغة JavaScript وJSON، وفحص الأرشيف، والتحقق الرسمي لأداة Claude Code. التفاصيل في [تدقيق الإصدار](plugins/precision-enforcer/AUDIT.md).
+اجتاز الإصدار `v1.0.1` تسعة اختبارات للسياسة، وخمسة اختبارات لدورة حياة Hooks، وفحص صياغة JavaScript وJSON، وفحص الأرشيف، والتحقق الرسمي لأداة Claude Code. التفاصيل في [تدقيق الإصدار](plugins/precision-enforcer/AUDIT.md).
 
 ## خريطة المستودع
 
@@ -182,4 +182,4 @@ claude plugin validate .
 
 ## المساهمة والترخيص
 
-راجع [CONTRIBUTING.md](CONTRIBUTING.md) قبل إرسال Pull Request، وحافظ على سياسة عدم الاتصال بالشبكة وعدم إضافة تبعيات تشغيلية. المشروع مرخص وفق [MIT](LICENSE). الفكرة استفادت من مراجعة Skill باسم Caveman المرخصة MIT، لكن هذا تنفيذ أصلي لا يحتوي على أي كود Runtime خاضع لترخيص BSL؛ راجع [إشعارات الطرف الثالث](plugins/precision-enforcer/THIRD_PARTY_NOTICES.md).
+راجع [CONTRIBUTING.md](CONTRIBUTING.md) قبل إرسال Pull Request، وحافظ على سياسة عدم الاتصال بالشبكة وعدم إضافة تبعيات تشغيلية. المشروع مرخص وفق [MIT](LICENSE)، وهو تنفيذ أصلي صُمم خصيصًا لفرض استجابات Claude Code دقيقة ومحلية وقابلة للقياس.

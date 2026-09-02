@@ -12,7 +12,7 @@
       "name": "precision-enforcer",
       "source": "./plugins/precision-enforcer",
       "description": "Enforces concise, evidence-preserving Claude Code responses through a forced output style, per-turn reinforcement, and a deterministic Stop gate.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "D0shi Engineering"
       },

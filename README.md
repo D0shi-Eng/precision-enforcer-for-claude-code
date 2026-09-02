@@ -84,10 +84,10 @@ git clone https://github.com/D0shi-Eng/precision-enforcer-for-claude-code.git
 claude --plugin-dir ".\precision-enforcer-for-claude-code\plugins\precision-enforcer"
 ```
 
-You can also download `precision-enforcer-plugin-v1.0.0.zip` from the GitHub Release and run it directly with Claude Code 2.1.128 or newer:
+You can also download `precision-enforcer-plugin-v1.0.1.zip` from the GitHub Release and run it directly with Claude Code 2.1.128 or newer:
 
 ```powershell
-claude --plugin-dir "C:\path\to\precision-enforcer-plugin-v1.0.0.zip"
+claude --plugin-dir "C:\path\to\precision-enforcer-plugin-v1.0.1.zip"
 ```
 
 See the [complete installation guide](docs/INSTALLATION.md) for upgrades, removal, troubleshooting, and conflict avoidance.
@@ -159,7 +159,7 @@ claude plugin validate .\plugins\precision-enforcer
 claude plugin validate .
 ```
 
-Release `v1.0.0` passed 9 deterministic policy tests, 5 hook-lifecycle checks, JavaScript syntax validation, JSON parsing, archive inspection, and Claude Code plugin validation. See the plugin's [release audit](plugins/precision-enforcer/AUDIT.md).
+Release `v1.0.1` passed 9 deterministic policy tests, 5 hook-lifecycle checks, JavaScript syntax validation, JSON parsing, archive inspection, and Claude Code plugin validation. See the plugin's [release audit](plugins/precision-enforcer/AUDIT.md).
 
 ## Repository map
 
@@ -188,6 +188,6 @@ Release `v1.0.0` passed 9 deterministic policy tests, 5 hook-lifecycle checks, J
 
 Bug reports and focused pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), preserve the no-network/no-dependency security posture, and include deterministic tests for policy changes.
 
-## License and provenance
+## License
 
-Licensed under the [MIT License](LICENSE). The concept was informed by review of the MIT-licensed Caveman Skill; this repository is an original implementation and contains none of Caveman Engine's BSL-licensed runtime code. See [Third-party notices](plugins/precision-enforcer/THIRD_PARTY_NOTICES.md).
+Licensed under the [MIT License](LICENSE). Precision Enforcer is an original implementation designed specifically for transparent, local, and measurable Claude Code response enforcement.
