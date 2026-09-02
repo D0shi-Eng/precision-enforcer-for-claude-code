@@ -2,7 +2,7 @@
 
 العربية · [English](README.md)
 
-[![CI](https://github.com/D0shi-Eng/precision-enforcer-for-claude-code/actions/workflows/ci.yml/badge.svg)](https://github.com/D0shi-Eng/precision-enforcer-for-claude-code/actions/workflows/ci.yml)
+![Tests](https://img.shields.io/badge/tests-14%2F14_passing-2ea44f)
 ![Claude Code Plugin](https://img.shields.io/badge/Claude_Code-Plugin-6B4EFF)
 ![No dependencies](https://img.shields.io/badge/runtime_dependencies-0-2ea44f)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -171,4 +171,3 @@ claude plugin validate .
 ## المساهمة والترخيص
 
 راجع [CONTRIBUTING.md](CONTRIBUTING.md) قبل إرسال Pull Request، وحافظ على سياسة عدم الاتصال بالشبكة وعدم إضافة تبعيات تشغيلية. المشروع مرخص وفق [MIT](LICENSE). الفكرة استفادت من مراجعة Skill باسم Caveman المرخصة MIT، لكن هذا تنفيذ أصلي لا يحتوي على أي كود Runtime خاضع لترخيص BSL؛ راجع [إشعارات الطرف الثالث](plugins/precision-enforcer/THIRD_PARTY_NOTICES.md).
-

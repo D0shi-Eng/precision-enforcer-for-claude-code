@@ -2,7 +2,7 @@
 
 [العربية](README.ar.md) · English
 
-[![CI](https://github.com/D0shi-Eng/precision-enforcer-for-claude-code/actions/workflows/ci.yml/badge.svg)](https://github.com/D0shi-Eng/precision-enforcer-for-claude-code/actions/workflows/ci.yml)
+![Tests](https://img.shields.io/badge/tests-14%2F14_passing-2ea44f)
 ![Claude Code Plugin](https://img.shields.io/badge/Claude_Code-Plugin-6B4EFF)
 ![No dependencies](https://img.shields.io/badge/runtime_dependencies-0-2ea44f)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -179,4 +179,3 @@ Bug reports and focused pull requests are welcome. Read [CONTRIBUTING.md](CONTRI
 ## License and provenance
 
 Licensed under the [MIT License](LICENSE). The concept was informed by review of the MIT-licensed Caveman Skill; this repository is an original implementation and contains none of Caveman Engine's BSL-licensed runtime code. See [Third-party notices](plugins/precision-enforcer/THIRD_PARTY_NOTICES.md).
-

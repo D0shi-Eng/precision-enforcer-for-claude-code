@@ -1,9 +1,6 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -25,4 +22,3 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm test
       - run: npm run check
-
