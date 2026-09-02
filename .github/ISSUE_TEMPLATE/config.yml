@@ -1,0 +1,6 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/D0shi-Eng/precision-enforcer-for-claude-code/security/advisories/new
+    about: Report unpatched security issues privately.
+

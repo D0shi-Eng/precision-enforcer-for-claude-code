@@ -1,0 +1,30 @@
+{
+  "description": "Reinforces the active precision policy and checks final prose before Claude stops.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/reinforce.mjs\"",
+            "timeout": 5,
+            "statusMessage": "Applying precision policy..."
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/stop-gate.mjs\"",
+            "timeout": 5,
+            "statusMessage": "Checking response precision..."
+          }
+        ]
+      }
+    ]
+  }
+}
+

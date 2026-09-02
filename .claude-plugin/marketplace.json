@@ -1,0 +1,32 @@
+{
+  "name": "doshi-precision-tools",
+  "owner": {
+    "name": "D0shi Engineering",
+    "url": "https://github.com/D0shi-Eng"
+  },
+  "metadata": {
+    "description": "Focused Claude Code plugins for precise, evidence-preserving engineering workflows."
+  },
+  "plugins": [
+    {
+      "name": "precision-enforcer",
+      "source": "./plugins/precision-enforcer",
+      "description": "Enforces concise, evidence-preserving Claude Code responses through a forced output style, per-turn reinforcement, and a deterministic Stop gate.",
+      "version": "1.0.0",
+      "author": {
+        "name": "D0shi Engineering"
+      },
+      "homepage": "https://github.com/D0shi-Eng/precision-enforcer-for-claude-code",
+      "repository": "https://github.com/D0shi-Eng/precision-enforcer-for-claude-code",
+      "license": "MIT",
+      "keywords": [
+        "claude-code",
+        "output-style",
+        "hooks",
+        "precision",
+        "token-efficiency"
+      ],
+      "category": "productivity"
+    }
+  ]
+}
