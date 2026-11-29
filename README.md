@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/assets/banner.svg" alt="Precision Enforcer for Claude Code" width="100%"></p>
+
 # Precision Enforcer for Claude Code
 
 [العربية](README.ar.md) · English
