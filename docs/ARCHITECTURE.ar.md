@@ -58,7 +58,7 @@ flowchart TB
 
 ### حالة جلسة محدودة
 
-يخزن `lib/state.mjs` فقط `mode` و`budget` و`updatedAt` تحت `$CLAUDE_CONFIG_DIR/.precision-enforcer/sessions/`، باستخدام معرّف جلسة خاضع لقائمة سماح صارمة. حجم الملفات محدود، كما تُرفض أهداف symbolic links.
+يخزن `lib/state.mjs` فقط `mode` و`budget` و`updatedAt` تحت `$CLAUDE_CONFIG_DIR/.precision-enforcer/sessions/`، باستخدام معرّف جلسة خاضع لقائمة سماح صارمة. حجم الملفات محدود، كما تُرفض أهداف symbolic links. إذا تلف ملف الحالة أو تعذرت قراءته تُستخدم سياسة `adaptive` الافتراضية، وتُحذف ملفات الجلسات التي لم تُعدَّل منذ 30 يومًا عند الطلب التالي.
 
 ## حدود الثقة
 

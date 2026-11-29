@@ -35,6 +35,16 @@ function sessionPath(sessionId) {
 }
 
 export function readState(sessionId) {
+  try {
+    return readStateUnsafe(sessionId);
+  } catch {
+    // A corrupt, unreadable, or raced state file falls back to the default
+    // policy instead of silently disabling reinforcement and the gate.
+    return defaultState();
+  }
+}
+
+function readStateUnsafe(sessionId) {
   const filePath = sessionPath(sessionId);
   if (!filePath || !fs.existsSync(filePath)) return defaultState();
 
@@ -88,3 +98,32 @@ export function writeState(sessionId, state) {
   return true;
 }
 
+
+const STALE_STATE_MS = 30 * 24 * 60 * 60 * 1000;
+const STATE_FILE = /^[A-Za-z0-9_-]{1,128}\.json(?:\.\d+\.\d+\.tmp)?$/;
+
+// Removes session state files untouched for 30 days so the directory does not
+// grow without bound. Only regular files matching the plugin's own naming are
+// considered; symlinks and anything else are left alone.
+export function pruneStaleStates(now = Date.now(), maxAgeMs = STALE_STATE_MS) {
+  const directory = stateDirectory();
+  if (!fs.existsSync(directory)) return 0;
+  const dirStat = fs.lstatSync(directory);
+  if (!dirStat.isDirectory() || dirStat.isSymbolicLink()) return 0;
+
+  let removed = 0;
+  for (const name of fs.readdirSync(directory)) {
+    if (!STATE_FILE.test(name)) continue;
+    const filePath = path.join(directory, name);
+    try {
+      const stat = fs.lstatSync(filePath);
+      if (stat.isFile() && !stat.isSymbolicLink() && now - stat.mtimeMs > maxAgeMs) {
+        fs.rmSync(filePath, { force: true });
+        removed += 1;
+      }
+    } catch {
+      // Another session may have removed or replaced it; ignore.
+    }
+  }
+  return removed;
+}

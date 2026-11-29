@@ -2,6 +2,24 @@
 
 All notable changes are documented here.
 
+## [1.0.3] - 2026-11-29
+
+### Fixed
+
+- Hook stdin is now collected as raw bytes and decoded once. Previously a multi-byte UTF-8 character (for example Arabic text) split across pipe chunks was corrupted, which could skew word counts and filler detection.
+- A corrupt or unreadable state file now falls back to the default policy instead of throwing and silently disabling both reinforcement and the Stop gate.
+- A failed state write no longer drops the per-turn reinforcement; the requested mode is still applied for that turn.
+
+### Added
+
+- Session state files untouched for 30 days are pruned automatically.
+- `tests/io-state.test.mjs` with 6 robustness tests; shared `lib/io.mjs` input reader.
+- CI covers Node 24; Dependabot keeps GitHub Actions up to date.
+
+### Verified
+
+- 22 of 22 tests passed; 8 of 8 syntax checks passed; `claude plugin validate` passed for the marketplace and plugin.
+
 ## [1.0.2] - 2026-11-29
 
 ### Security

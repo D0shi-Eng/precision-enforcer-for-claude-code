@@ -1,24 +1,12 @@
 #!/usr/bin/env node
 import { auditResponse } from '../lib/policy.mjs';
+import { emit, readJsonInput } from '../lib/io.mjs';
 import { readState, validSessionId } from '../lib/state.mjs';
 
 const MAX_INPUT_BYTES = 2 * 1024 * 1024;
 
-async function readInput() {
-  let input = '';
-  for await (const chunk of process.stdin) {
-    input += chunk;
-    if (Buffer.byteLength(input, 'utf8') > MAX_INPUT_BYTES) throw new Error('hook input too large');
-  }
-  return JSON.parse(input);
-}
-
-function emit(value) {
-  process.stdout.write(JSON.stringify(value));
-}
-
 try {
-  const data = await readInput();
+  const data = await readJsonInput(MAX_INPUT_BYTES);
 
   // A Stop hook correction is allowed one attempt. Never create an infinite loop.
   if (data.stop_hook_active === true) {

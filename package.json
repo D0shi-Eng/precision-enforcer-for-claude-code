@@ -1,12 +1,12 @@
 {
   "name": "precision-enforcer-for-claude-code",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
-  "description": "Validation commands for the Precision Enforcer Claude Code plugin marketplace.",
+  "description": "Marketplace and test harness for Precision Enforcer, a zero-dependency Claude Code plugin that enforces concise, evidence-preserving responses.",
   "type": "module",
   "scripts": {
     "test": "node --test plugins/precision-enforcer/tests/*.test.mjs",
-    "check": "node --check plugins/precision-enforcer/lib/policy.mjs && node --check plugins/precision-enforcer/lib/state.mjs && node --check plugins/precision-enforcer/hooks/reinforce.mjs && node --check plugins/precision-enforcer/hooks/stop-gate.mjs && node --check plugins/precision-enforcer/tests/policy.test.mjs && node --check plugins/precision-enforcer/tests/hooks.test.mjs"
+    "check": "node --check plugins/precision-enforcer/lib/policy.mjs && node --check plugins/precision-enforcer/lib/state.mjs && node --check plugins/precision-enforcer/lib/io.mjs && node --check plugins/precision-enforcer/hooks/reinforce.mjs && node --check plugins/precision-enforcer/hooks/stop-gate.mjs && node --check plugins/precision-enforcer/tests/policy.test.mjs && node --check plugins/precision-enforcer/tests/hooks.test.mjs && node --check plugins/precision-enforcer/tests/io-state.test.mjs"
   },
   "engines": {
     "node": ">=18"

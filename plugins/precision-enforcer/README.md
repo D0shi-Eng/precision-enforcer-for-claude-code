@@ -25,6 +25,13 @@ flowchart LR
 
 تسمح البوابة بمحاولة تصحيح واحدة فقط، ثم تفشل بشكل مفتوح لمنع حلقة لا نهائية.
 
+### التثبيت من الـMarketplace
+
+```text
+/plugin marketplace add https://github.com/D0shi-Eng/precision-enforcer-for-claude-code.git
+/plugin install precision-enforcer@doshi-precision-tools
+```
+
 ### التثبيت التجريبي
 
 يتطلب Claude Code 2.1.128 أو أحدث لتحميل ZIP مباشرة:

@@ -58,7 +58,7 @@ On the first violation, the hook returns `decision: block` with a correction tai
 
 ### Bounded session state
 
-`lib/state.mjs` stores only `mode`, `budget`, and `updatedAt`, keyed by a strictly validated session identifier under `$CLAUDE_CONFIG_DIR/.precision-enforcer/sessions/`. Files have a small size cap and symbolic-link targets are rejected.
+`lib/state.mjs` stores only `mode`, `budget`, and `updatedAt`, keyed by a strictly validated session identifier under `$CLAUDE_CONFIG_DIR/.precision-enforcer/sessions/`. Files have a small size cap and symbolic-link targets are rejected. A corrupt or unreadable state file falls back to the default `adaptive` policy, and session files untouched for 30 days are pruned on the next prompt.
 
 ## Trust boundaries
 

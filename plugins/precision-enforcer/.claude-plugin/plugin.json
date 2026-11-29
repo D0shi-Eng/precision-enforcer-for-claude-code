@@ -1,7 +1,7 @@
 {
   "name": "precision-enforcer",
-  "version": "1.0.2",
-  "description": "Enforces concise, evidence-preserving Claude Code responses through a system-level output style, per-turn reinforcement, and a deterministic Stop gate.",
+  "version": "1.0.3",
+  "description": "Deterministic precision guardrails for Claude Code: a forced output style, per-turn policy reinforcement, and a local Stop gate that keep responses concise without dropping evidence, safety warnings, or exact technical detail. Zero dependencies, no network access.",
   "author": {
     "name": "D0shi Engineering"
   },
