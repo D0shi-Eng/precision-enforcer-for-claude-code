@@ -2,6 +2,24 @@
 
 All notable changes are documented here.
 
+## [1.0.2] - 2026-11-29
+
+### Security
+
+- State writes now go through an exclusive temp file and atomic rename, closing a symlink race between the check and the write.
+- State reads open with `O_NOFOLLOW` where supported and re-check size after reading.
+- A relative `CLAUDE_CONFIG_DIR` is ignored instead of resolving state against the working directory.
+- CI checkout no longer persists the GitHub token.
+
+### Changed
+
+- `~~~` fenced code is excluded from the prose budget, like ``` fences.
+- CI runs on push and pull request to `main` and `develop`, with a timeout and concurrency guard.
+
+### Verified
+
+- 16 of 16 tests passed; 6 of 6 syntax checks passed.
+
 ## [1.0.1] - 2026-09-03
 
 ### Changed

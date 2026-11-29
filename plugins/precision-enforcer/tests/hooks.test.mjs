@@ -92,3 +92,13 @@ test('off mode bypasses response enforcement', (t) => {
   assert.deepEqual(output, {});
 });
 
+
+test('state write replaces a planted symlink instead of following it', { skip: process.platform === 'win32' }, (t) => {
+  const directory = stateDirectory(t);
+  const victim = path.join(directory, 'victim.txt');
+  fs.writeFileSync(victim, 'untouched');
+  fs.symlinkSync(victim, path.join(directory, 'link-session.json'));
+
+  runHook('reinforce.mjs', { session_id: 'link-session', prompt: '/precision minimal' }, directory);
+  assert.equal(fs.readFileSync(victim, 'utf8'), 'untouched');
+});

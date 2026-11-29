@@ -2,7 +2,7 @@
 
 [العربية](README.ar.md) · English
 
-![Tests](https://img.shields.io/badge/tests-14%2F14_passing-2ea44f)
+![Tests](https://img.shields.io/badge/tests-16%2F16_passing-2ea44f)
 ![Claude Code Plugin](https://img.shields.io/badge/Claude_Code-Plugin-6B4EFF)
 ![No dependencies](https://img.shields.io/badge/runtime_dependencies-0-2ea44f)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -159,7 +159,7 @@ claude plugin validate .\plugins\precision-enforcer
 claude plugin validate .
 ```
 
-Release `v1.0.1` passed 9 deterministic policy tests, 5 hook-lifecycle checks, JavaScript syntax validation, JSON parsing, archive inspection, and Claude Code plugin validation. See the plugin's [release audit](plugins/precision-enforcer/AUDIT.md).
+Release `v1.0.2` passed 10 deterministic policy tests, 6 hook-lifecycle checks (including symlink-replacement hardening), JavaScript syntax validation, JSON parsing, and Claude Code plugin validation. See the plugin's [release audit](plugins/precision-enforcer/AUDIT.md).
 
 ## Repository map
 

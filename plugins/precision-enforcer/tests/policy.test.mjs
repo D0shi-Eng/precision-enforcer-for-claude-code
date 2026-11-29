@@ -55,3 +55,7 @@ test('off mode bypasses response checks', () => {
   assert.match(reinforcementText({ mode: 'off', budget: null }), /PRECISION_MODE=off/);
 });
 
+
+test('tilde fenced code is excluded from the prose budget', () => {
+  assert.equal(countProseWords('one\n~~~\na b c d\n~~~\ntwo'), 2);
+});

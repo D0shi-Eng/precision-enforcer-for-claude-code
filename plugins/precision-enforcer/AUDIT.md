@@ -1,15 +1,16 @@
 # Release Audit
 
-Release: `precision-enforcer` 1.0.1
-Date: 2026-09-03
+Release: `precision-enforcer` 1.0.2
+Date: 2026-11-29
 
 ## Verified
 
-- Claude Code plugin manifest validation: passed with Claude Code 2.1.258.
+- Claude Code plugin manifest validation: passed with Claude Code 2.1.332 (marketplace and plugin).
 - JavaScript syntax checks: 6 of 6 files passed.
-- Deterministic policy tests: 9 of 9 passed.
-- Hook lifecycle integration checks: 5 of 5 passed from `tests/hooks.test.mjs`.
+- Deterministic policy tests: 10 of 10 passed.
+- Hook lifecycle integration checks: 6 of 6 passed from `tests/hooks.test.mjs`.
 - Verified lifecycle: compact-mode reinforcement, over-budget Stop block, single correction bypass, off-mode reinforcement, and off-mode gate bypass.
+- Symlink-replacement check: a planted state symlink is replaced, not followed.
 - Plugin JSON files parse successfully.
 - Skill folder and frontmatter names are valid.
 - All referenced local files exist inside the plugin.
@@ -22,7 +23,7 @@ Date: 2026-09-03
 - No project-file mutation.
 - No deletion or cleanup operations.
 - State is limited to mode, numeric budget, and timestamp.
-- Session IDs use a strict allowlist; state size is bounded; symbolic-link state targets are rejected.
+- Session IDs use a strict allowlist; state size is bounded; symbolic-link state targets are rejected; writes use exclusive temp files and atomic rename.
 - Hook failures allow Claude Code to continue rather than blocking work unexpectedly.
 - Stop correction is limited to one attempt to prevent loops.
 

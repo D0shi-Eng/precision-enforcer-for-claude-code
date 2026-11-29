@@ -2,7 +2,7 @@
 
 العربية · [English](README.md)
 
-![Tests](https://img.shields.io/badge/tests-14%2F14_passing-2ea44f)
+![Tests](https://img.shields.io/badge/tests-16%2F16_passing-2ea44f)
 ![Claude Code Plugin](https://img.shields.io/badge/Claude_Code-Plugin-6B4EFF)
 ![No dependencies](https://img.shields.io/badge/runtime_dependencies-0-2ea44f)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -155,7 +155,7 @@ claude plugin validate .\plugins\precision-enforcer
 claude plugin validate .
 ```
 
-اجتاز الإصدار `v1.0.1` تسعة اختبارات للسياسة، وخمسة اختبارات لدورة حياة Hooks، وفحص صياغة JavaScript وJSON، وفحص الأرشيف، والتحقق الرسمي لأداة Claude Code. التفاصيل في [تدقيق الإصدار](plugins/precision-enforcer/AUDIT.md).
+اجتاز الإصدار `v1.0.2` عشرة اختبارات للسياسة، وستة اختبارات لدورة حياة Hooks (منها فحص الحماية من الروابط الرمزية)، وفحص صياغة JavaScript وJSON، والتحقق الرسمي لأداة Claude Code. التفاصيل في [تدقيق الإصدار](plugins/precision-enforcer/AUDIT.md).
 
 ## خريطة المستودع
 

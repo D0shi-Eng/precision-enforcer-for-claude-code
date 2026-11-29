@@ -83,7 +83,9 @@ export function reinforcementText(state) {
 }
 
 export function stripFencedCode(message) {
-  return String(message || '').replace(/```[\s\S]*?```/g, ' ');
+  return String(message || '')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/~~~[\s\S]*?~~~/g, ' ');
 }
 
 export function countProseWords(message) {

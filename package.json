@@ -1,6 +1,6 @@
 {
   "name": "precision-enforcer-for-claude-code",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Validation commands for the Precision Enforcer Claude Code plugin marketplace.",
   "type": "module",

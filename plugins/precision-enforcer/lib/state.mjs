@@ -14,7 +14,8 @@ function stateDirectory() {
   const configured = process.env.PRECISION_ENFORCER_STATE_DIR;
   if (configured && path.isAbsolute(configured)) return configured;
 
-  const claudeRoot = process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude');
+  const configRoot = process.env.CLAUDE_CONFIG_DIR;
+  const claudeRoot = configRoot && path.isAbsolute(configRoot) ? configRoot : path.join(os.homedir(), '.claude');
   return path.join(claudeRoot, '.precision-enforcer', 'sessions');
 }
 
@@ -42,8 +43,16 @@ export function readState(sessionId) {
     return defaultState();
   }
 
-  const parsed = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-  return normalizeState(parsed);
+  // O_NOFOLLOW closes the race between lstat and open where supported.
+  const flags = fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW || 0);
+  const fd = fs.openSync(filePath, flags);
+  try {
+    const raw = fs.readFileSync(fd, 'utf8');
+    if (Buffer.byteLength(raw, 'utf8') > MAX_STATE_BYTES) return defaultState();
+    return normalizeState(JSON.parse(raw));
+  } finally {
+    fs.closeSync(fd);
+  }
 }
 
 export function writeState(sessionId, state) {
@@ -66,7 +75,16 @@ export function writeState(sessionId, state) {
   });
 
   if (Buffer.byteLength(payload, 'utf8') > MAX_STATE_BYTES) return false;
-  fs.writeFileSync(filePath, payload, { encoding: 'utf8', mode: 0o600 });
+  // Write to an exclusive temp file, then rename: rename replaces a planted
+  // symlink rather than following it, and readers never see partial JSON.
+  const tempPath = `${filePath}.${process.pid}.${Date.now()}.tmp`;
+  try {
+    fs.writeFileSync(tempPath, payload, { encoding: 'utf8', mode: 0o600, flag: 'wx' });
+    fs.renameSync(tempPath, filePath);
+  } catch (error) {
+    fs.rmSync(tempPath, { force: true });
+    throw error;
+  }
   return true;
 }
 
