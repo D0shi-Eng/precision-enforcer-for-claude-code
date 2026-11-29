@@ -10,6 +10,11 @@ All notable changes are documented here.
 - A corrupt or unreadable state file now falls back to the default policy instead of throwing and silently disabling both reinforcement and the Stop gate.
 - A failed state write no longer drops the per-turn reinforcement; the requested mode is still applied for that turn.
 
+### Fixed (CI)
+
+- `npm test` failed on Windows for Node 18 and 20 because PowerShell does not expand `*.test.mjs`; test files are now listed explicitly.
+- CI actions moved to `checkout@v5` / `setup-node@v5` (Node 20 action runtime deprecated).
+
 ### Added
 
 - Session state files untouched for 30 days are pruned automatically.
