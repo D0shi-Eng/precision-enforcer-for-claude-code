@@ -2,6 +2,12 @@
 
 All notable changes are documented here.
 
+## [Unreleased]
+
+### Changed (CI)
+
+- CI actions moved to `checkout@v7` / `setup-node@v7`.
+
 ## [1.0.3] - 2026-11-29
 
 ### Fixed
